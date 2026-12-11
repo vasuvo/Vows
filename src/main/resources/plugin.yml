@@ -1,0 +1,16 @@
+name: Vows
+version: '${version}'
+main: dev.vasuvo.vows.VowsPlugin
+api-version: '26.2'
+description: Per-player PvP opt-in - swear the Vow of Peace or the Vow of Conflict.
+author: vasuvo
+
+# Commands are registered via the Brigadier lifecycle API, not declared here.
+
+permissions:
+  vows.use:
+    description: Allows swearing vows and checking vow status.
+    default: true
+  vows.admin:
+    description: Allows forcing another player's vow via /vow set.
+    default: op

@@ -1,0 +1,33 @@
+# Vows configuration
+
+# Seconds between announcing a Vow of Conflict and it taking effect.
+grace-period-seconds: 10
+
+# Minutes that must pass after the Vow of Conflict becomes active before
+# the player may return to the Vow of Peace.
+peace-cooldown-minutes: 30
+
+# Seconds a player stays "in combat" after dealing or receiving PvP damage.
+# The tag refreshes on every hit and blocks switching to peace.
+combat-tag-seconds: 30
+
+# NamedTextColor name used for active Vow of Conflict players' names
+# (above head + tab list), e.g. red, dark_red, gold.
+conflict-name-color: "red"
+
+# Bonus maximum health granted while under an active Vow of Conflict, in hearts
+# (1 heart = 2 health points). Fractional values are allowed; 0 disables the bonus.
+conflict-bonus-hearts: 5
+
+# Message placeholders: <player>, <seconds>, <time>
+messages:
+  conflict-announced: "<player> has sworn the Vow of Conflict! It takes effect in <seconds> seconds."
+  conflict-announced-instant: "<player> has sworn the Vow of Conflict!"
+  conflict-active: "Your Vow of Conflict is now in effect."
+  peace-announced: "<player> has sworn the Vow of Peace."
+  peace-blocked-cooldown: "You cannot return to peace yet. Time remaining: <time>."
+  peace-blocked-combat: "You cannot swear the Vow of Peace while in combat (<seconds>s)."
+  already-sworn: "You have already sworn that vow."
+  pending-conflict: "Your Vow of Conflict is already pending."
+  attack-blocked-victim-peaceful: "That player is under the Vow of Peace."
+  attack-blocked-self-peaceful: "You are under the Vow of Peace."
