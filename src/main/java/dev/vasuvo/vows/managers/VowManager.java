@@ -214,6 +214,19 @@ public class VowManager {
         }
     }
 
+    /**
+     * Restores the health bonus after a respawn. Respawning copies only base attribute values
+     * onto the new player, so the transient modifier is lost on every death. It is re-applied
+     * one tick later, once the respawn (and any other plugin's respawn handling) has finished.
+     */
+    public void handleRespawn(Player player) {
+        plugin.getServer().getScheduler().runTask(plugin, () -> {
+            if (player.isOnline() && state(player).vow == Vow.CONFLICT) {
+                healthBonus.apply(player);
+            }
+        });
+    }
+
     public void handleQuit(Player player) {
         PlayerVowState state = states.remove(player.getUniqueId());
         if (state != null && state.pendingConflictTask != null) {
